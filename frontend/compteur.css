@@ -1,8 +1,12 @@
+.menu{
+    background-color: #81b71a;
+}
+
 .container{
     align-items: center;
 }
 
-#bouton{
+.generation{
     background-color: #81b71a;
     border-radius: 50px;
 }

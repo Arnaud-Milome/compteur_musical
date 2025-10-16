@@ -6,15 +6,21 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Accueil</title>
         <link rel="stylesheet" href="compteur.css">
+        <script src = "main.js" defer></script>
     </head>
     <body>
+        <div class="menu">
+            <button class="Drapeau">
+                <img id="UK" src="Images/DrapeauUk.png" height="25px", width="25px" onclick="LanguageChange(event)">
+            </button>
+        </div>
         <div class="container">
             <form>
-                <label>Entrez votre compte Youtube</label><br>
+                <label>Entrez votre compte YouTube</label><br>
                 <input type ="text"><br>
                 <label>Entrez votre compte Spotify</label><br>
                 <input type="text"><br>
-                <button id="bouton">Générer votre classement</button>
+                <button class="generation">Générer votre classement</button>
             </form>
         </div>
         
