@@ -21,3 +21,13 @@ function LanguageChange(event){
         }
     }
 }
+
+async function generateClassement(event){
+    //pour l'instant on fetch en local
+    try{
+        const demande = await fetch("http://localhost:3000", {method: "GET"});
+        const result = await demande.json();
+    }catch(error){
+        console.error(error);
+    }
+}

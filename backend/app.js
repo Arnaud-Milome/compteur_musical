@@ -1,4 +1,4 @@
-const express = require("express");
+import express from "express";
 const app = express();
 
 app.use(express.static("frontend"));
@@ -31,3 +31,7 @@ app.get("/affichage-profile", async (req, res) => {
     //redirection provisoire avant de passer côté serveur
     res.redirect("file:///C:/Projet%20Perso/compteur_musical/frontend/resultats.html");
 });
+
+app.listen(3000, () => {
+    console.log("Serveur démarré sur http://localhost:3000")
+})
