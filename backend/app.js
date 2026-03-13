@@ -11,17 +11,17 @@ const redirect_uri = 'http://127.0.0.1:3000/affichage-profile';
 const clientId = process.env.SPOTIFY_CLIENT_ID;
 const client_secret = process.env.SPOTIFY_CLIENT_SECRET;
 const state = "abcdefg";
+var SpotifyTitres =  [];
 
 // à modifier pour que le serveur ait le token automatiquement
 app.get("/authentification", async (req,res) =>{
     res.redirect("https://accounts.spotify.com/authorize?" + querystring.stringify({
         response_type :'code',
         client_id : clientId,
-        scope : "user-read-recently-played",
+        scope : "user-top-read",
         redirect_uri : redirect_uri,
         state : state
     }));
-    console.log(client_id);
 });
 
 
@@ -53,13 +53,14 @@ app.get("/affichage-profile", async (req, res) => {
     const acces = pont.access_token;
     console.log(acces);
     //utilisation du token 
-    const repSpotify = await fetch("https://api.spotify.com/v1/me/player/recently-played", {
+    const repSpotify = await fetch("https://api.spotify.com/v1/me/library/contains", {
       headers : {"Authorization": `Bearer ${acces}`}
     });
     console.log(repSpotify);
-    const dataSpotify = await repSpotify.json();
+    var dataSpotify = await repSpotify.json();
     res.json(dataSpotify);
-  }    
+    console.log(dataSpotify.items.map(item=>item.track.name));
+  }
     //redirection provisoire avant de passer côté serveur
     //res.redirect("file:///C:/Projet%20Perso/compteur_musical/frontend/resultats.html");
 });
